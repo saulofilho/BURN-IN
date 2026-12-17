@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+venv/
+# renders of the owner's own drawing, kept local
+study/*.jpg
