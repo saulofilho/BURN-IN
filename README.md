@@ -55,6 +55,9 @@ At full size (*View 1:1*, or in the exported PNG) you can see the aperture grill
 ## The interface
 
 The preview is on the left. The control panel on the right is split into five numbered sections.
+In the corner of the preview, the **tube status** readout shows the source, the pixel grid and the
+ink mode it found; it turns red when no ink is found. It is drawn in text cells with
+[Cellframe](https://github.com/saulofilho/cellframe), our own TUI kit, in its BURN-IN theme.
 
 ![The BURN-IN interface: a black stage with the glowing MERIDIAN ident, and a dark control panel with sliders and segmented buttons](assets/readme/interface.jpg)
 
@@ -162,6 +165,7 @@ js/crt.js             WebGL2 bloom chain and final tube pass
 js/presets.js         palettes and the tagline generator
 assets/               favicon, PNG icons, share image (og.jpg), README images
 tools/                image generator for the README and share card
+vendor/cellframe/     the TUI kit that draws the tube status readout
 study/burn_in.py      the first Python prototype of the look
 ```
 

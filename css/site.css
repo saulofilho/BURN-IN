@@ -49,9 +49,10 @@ button, input, select { font: inherit; color: inherit; }
   background: rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.15s;
 }
 .stage.drag .drop { opacity: 1; }
+/* the tube's readout, drawn in text cells by Cellframe (vendor/cellframe) */
 .status {
-  position: absolute; left: 18px; bottom: 12px; margin: 0;
-  font: 10px var(--mono); letter-spacing: 0.08em; color: var(--dim);
+  position: absolute; left: 18px; bottom: 12px; margin: 0; pointer-events: none;
+  --cf-size: 11px; --cf-bg: rgba(0, 0, 0, 0.72);
 }
 
 /* ---------- panel ---------- */

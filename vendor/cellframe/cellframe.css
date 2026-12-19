@@ -1,0 +1,98 @@
+/* Cellframe — base styles. Colours come from a theme (themes.css) through
+   custom properties; with no theme a box takes the page's own colours. */
+.tui {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--cf-pad-y, 0) var(--cf-pad-x, 0);
+  overflow: hidden;
+  white-space: pre;
+  font-family: var(--cf-font, ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace);
+  font-size: var(--cf-size, 14px);
+  line-height: var(--cf-lh, 1.2);
+  font-kerning: none;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  tab-size: 4;
+  background: var(--cf-bg);
+  color: var(--cf-fg);
+  text-shadow: var(--cf-glow);
+}
+.tui[data-cols="fill"] { width: auto; }
+.tui .cf-edge  { color: var(--cf-edge); }
+.tui .cf-title { color: var(--cf-title); background: var(--cf-title-bg); font-weight: var(--cf-title-weight); }
+.tui .cf-foot  { color: var(--cf-foot, var(--cf-title)); background: var(--cf-title-bg); }
+.tui .cf-a     { color: var(--cf-accent); font-weight: var(--cf-accent-weight); text-decoration: var(--cf-accent-deco); }
+.tui .cf-h     { color: var(--cf-hi); }
+
+/* Phase 2 */
+.tui { position: relative; }
+.cf-w { white-space: pre; font-kerning: none; font-variant-ligatures: none; }
+.cf-w:not(.tui *) { font-family: var(--cf-font, ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace); }
+.tui .cf-th, .cf-th { color: var(--cf-th, var(--cf-hi)); font-weight: var(--cf-th-weight); }
+.cf-track .cf-fill  { color: var(--cf-bar, var(--cf-accent)); }
+.cf-track .cf-empty { color: var(--cf-bar-empty, var(--cf-edge)); }
+.cf-pct   { color: var(--cf-fg); }
+.cf-spark { color: var(--cf-spark, var(--cf-accent)); }
+.cf-spin  { color: var(--cf-spin, var(--cf-accent));
+  /* one cell whatever font supplies the glyph (braille often falls back) */
+  display: inline-block; width: 1ch; text-align: center; overflow: visible; }
+/* visually hidden, still read by screen readers */
+.cf-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Phase 3 — controls. Drawn in cells; focus shows as inverted cells. */
+button.cf-w, [data-tui="button"].cf-w {
+  all: unset; white-space: pre; cursor: pointer; font: inherit; color: inherit; line-height: inherit;
+}
+.cf-w .cf-br   { color: var(--cf-edge); }
+.cf-w .cf-key  { color: var(--cf-key, var(--cf-accent)); font-weight: var(--cf-key-weight); text-decoration: var(--cf-key-deco); }
+.cf-w .cf-mark { color: var(--cf-mark, var(--cf-hi)); }
+[data-tui="button"][data-default].cf-w { color: var(--cf-default, var(--cf-hi)); }
+[data-tui="check"].cf-w, [data-tui="radio"].cf-w { cursor: pointer; }
+[data-tui="button"].cf-w:focus-visible,
+[data-tui="check"].cf-w:has(input:focus-visible),
+[data-tui="radio"].cf-w:has(input:focus-visible) {
+  outline: none; background: var(--cf-focus-bg, var(--cf-fg, CanvasText)); color: var(--cf-focus-fg, var(--cf-bg, Canvas));
+}
+[data-tui="button"].cf-w:focus-visible > *,
+[data-tui="check"].cf-w:has(input:focus-visible) > *,
+[data-tui="radio"].cf-w:has(input:focus-visible) > * { color: inherit; }
+[data-tui="button"].cf-w:active > :not(.cf-br) { text-decoration: underline; }
+[data-tui="button"][disabled].cf-w, [data-tui="button"][aria-disabled="true"].cf-w,
+[data-tui="check"].cf-w:has(input:disabled), [data-tui="radio"].cf-w:has(input:disabled) {
+  opacity: var(--cf-dim, .5); cursor: default;
+}
+/* a text field exactly N cells wide, with one underline dash per cell */
+.cf-field {
+  all: unset; display: inline-block; box-sizing: content-box; vertical-align: top;
+  height: 1lh; font: inherit; line-height: inherit; color: inherit; white-space: pre;
+  caret-color: var(--cf-accent); caret-shape: block;
+  background: linear-gradient(to right, var(--cf-edge, currentColor) 0 70%, transparent 70%) 0 calc(100% - 2px) / 1ch 1px repeat-x;
+}
+.cf-field:focus { background-color: var(--cf-field-focus, transparent); }
+.cf-field::placeholder { color: var(--cf-edge); opacity: .7; }
+cf-slot { display: none; }
+
+/* Phase 4 — windows */
+.tui[data-tui="window"][hidden] { display: none; }
+.tui[data-tui="window"]:focus { outline: none; }
+/* shadow: dimmed cells offset exactly two cells right and one row down */
+.tui[data-tui="window"][data-shadow] {
+  box-shadow: calc(2 * var(--cf-cw, 1ch)) var(--cf-ch, 1lh) 0 0 var(--cf-shadow, rgb(0 0 0 / .55));
+}
+/* while it explodes, the window keeps its size but only the frame shows */
+.tui.cf-bursting { visibility: hidden; box-shadow: none !important; }
+.cf-burst {
+  visibility: visible; position: absolute; margin: 0; padding: 0; pointer-events: none;
+  white-space: pre; font: inherit; line-height: inherit; letter-spacing: 0;
+  background: var(--cf-bg); color: var(--cf-edge); text-shadow: var(--cf-glow);
+}
+.cf-close {
+  all: unset; cursor: pointer; white-space: pre; font: inherit; line-height: inherit;
+  color: var(--cf-close, var(--cf-accent));
+}
+.cf-close:focus-visible { background: var(--cf-focus-bg, var(--cf-fg)); color: var(--cf-focus-fg, var(--cf-bg)); }
+/* a desk: a positioned area whose windows sit on its cell grid */
+.cf-desk { position: relative; overflow: hidden; background: var(--cf-desk, var(--cf-bg)); }

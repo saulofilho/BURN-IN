@@ -92,6 +92,24 @@ const el = (tag, cls, html) => {
 };
 const binders = [];
 
+// The tube's readout under the preview: a Cellframe box (vendor/cellframe).
+// rows are [label, value] pairs; alert turns the phosphor red.
+function status(rows, alert = false) {
+  const box = $('#status');
+  const f = document.createDocumentFragment();
+  const w = Math.max(...rows.map(([k]) => k.length));
+  rows.forEach(([k, v], i) => {
+    if (i) f.append('\n');
+    if (k) f.append(k.padEnd(w + 2));
+    const s = el('span', alert ? null : 'cf-h');
+    s.textContent = v;
+    f.append(s);
+  });
+  if (alert) box.dataset.cfTone = 'alert'; else delete box.dataset.cfTone;
+  if (window.Cellframe) window.Cellframe.set(box, f);
+  else box.textContent = rows.map((r) => r.join(' ')).join('\n');
+}
+
 function buildPanel() {
   const panel = $('#panel');
   for (const [num, title, controls] of SECTIONS) {
@@ -258,8 +276,8 @@ async function frame() {
     box = compose(state, A, flat);
     crt.setSource(flat);
     dirty.compose = false;
-    $('#status').textContent = A && A.empty ? 'NO INK FOUND — TRY ANOTHER THRESHOLD OR INK MODE'
-      : `${srcName} · GRID ${A ? `${A.w - 2}×${A.h - 2}` : '—'} · INK ${A ? A.mode.toUpperCase() : '—'}`;
+    if (A && A.empty) status([['', 'NO INK FOUND'], ['', 'TRY ANOTHER THRESHOLD'], ['', 'OR INK MODE']], true);
+    else status([['SOURCE', srcName], ['GRID', A ? `${A.w - 2}×${A.h - 2}` : '—'], ['INK', A ? A.mode.toUpperCase() : '—']]);
   }
   draw();
 }
@@ -351,7 +369,7 @@ function boot() {
   try {
     crt = new CRT(view);
   } catch (e) {
-    $('#status').textContent = e.message.toUpperCase();
+    status([['', e.message.toUpperCase()]], true);
     return;
   }
   $('#btn-reroll').addEventListener('click', () => { state.seed = Math.floor(Math.random() * 1000); draw(); });

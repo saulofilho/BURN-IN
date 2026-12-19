@@ -27,7 +27,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,700&family=Archivo+Black&family=Bowlby+One&family=Krona+One&family=Michroma&family=Righteous&family=Russo+One&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="vendor/cellframe/cellframe.css">
+  <link rel="stylesheet" href="vendor/cellframe/themes.css">
   <link rel="stylesheet" href="css/site.css">
+  <script defer src="vendor/cellframe/cellframe.js"></script>
 </head>
 <body>
   <header class="top">
@@ -39,7 +42,9 @@
     <section class="stage" id="stage" aria-label="Preview">
       <canvas id="view"></canvas>
       <div class="drop">Drop image to rebrand</div>
-      <p class="status" id="status">Warming up the tube…</p>
+      <pre class="tui status" id="status" data-cf-theme="burn-in" data-tui="box" data-weight="heavy" data-title="TUBE STATUS" role="status" aria-live="polite">
+<span data-tui="spin" data-label="Working"></span> WARMING UP THE TUBE
+</pre>
     </section>
     <aside class="panel" id="panel" aria-label="Controls"></aside>
   </main>

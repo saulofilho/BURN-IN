@@ -1,0 +1,117 @@
+/* Cellframe — themes.
+   Set data-cf-theme on any ancestor (or on the box itself). Inside a theme,
+   data-cf-tone="alert" or "pop" gives a box or window the theme's warning or
+   popup colours. Colours are taken from each project's own palette.
+
+   Variables a theme can set (all optional):
+     --cf-bg --cf-fg --cf-edge --cf-title --cf-title-bg --cf-title-weight
+     --cf-hi --cf-accent --cf-accent-weight --cf-accent-deco
+     --cf-th --cf-th-weight --cf-bar --cf-bar-empty --cf-spark --cf-spin
+     --cf-key --cf-key-weight --cf-key-deco --cf-mark --cf-default --cf-close
+     --cf-focus-bg --cf-focus-fg --cf-dim --cf-field-focus
+     --cf-shadow --cf-desk --cf-glow --cf-font --cf-size --cf-lh          */
+
+/* PRESS F1 — the 1999 BIOS setup in EGA text-mode colours (press-f1/src/
+   screen.js, setup.js): everything white on blue 0x1F, values yellow 0x1E,
+   the selection red 0x4F, popups grey 0x70, the question box red. Key
+   letters in popups are EGA blue: red text on grey is only 3.3:1. */
+[data-cf-theme="press-f1"] {
+  --cf-bg: #0000aa; --cf-fg: #ffffff; --cf-edge: #ffffff;
+  --cf-title: #ffffff; --cf-hi: #ffffff; --cf-th: #ffffff;
+  --cf-accent: #ffff55; --cf-key: #ffff55; --cf-mark: #ffff55;
+  --cf-bar: #ffff55; --cf-bar-empty: #aaaaaa; --cf-spark: #ffff55; --cf-spin: #ffff55;
+  --cf-close: #ffff55; --cf-default: #ffffff;
+  --cf-focus-bg: #aa0000; --cf-focus-fg: #ffffff;
+  --cf-field-focus: #aa0000;
+  --cf-shadow: #000000; --cf-desk: #0000aa;
+}
+[data-cf-theme="press-f1"] [data-cf-tone="alert"], [data-cf-theme="press-f1"][data-cf-tone="alert"] {
+  --cf-bg: #aa0000; --cf-fg: #ffffff; --cf-edge: #ffffff;
+  --cf-title: #ffff55; --cf-hi: #ffff55; --cf-accent: #ffff55; --cf-key: #ffff55;
+  --cf-focus-bg: #ffffff; --cf-focus-fg: #aa0000;
+}
+[data-cf-theme="press-f1"] [data-cf-tone="pop"], [data-cf-theme="press-f1"][data-cf-tone="pop"] {
+  --cf-bg: #aaaaaa; --cf-fg: #000000; --cf-edge: #000000;
+  --cf-title: #000000; --cf-hi: #000000; --cf-th: #000000; --cf-accent: #0000aa;
+  --cf-key: #0000aa; --cf-mark: #000000; --cf-close: #0000aa;
+  --cf-bar: #000000; --cf-bar-empty: #555555; --cf-default: #000000;
+  --cf-spark: #000000; --cf-spin: #000000;
+  --cf-focus-bg: #aa0000; --cf-focus-fg: #ffffff;
+}
+
+/* Back to 1985 — Windows 1.0 in 1-bit (back-to-1985/src/gfx.js, wm.js):
+   black ink on white, the active title bar inverted, mnemonics underlined,
+   grey only as a 50 % checker dither (the desk). */
+[data-cf-theme="back-to-1985"] {
+  --cf-bg: #ffffff; --cf-fg: #000000; --cf-edge: #000000;
+  --cf-title: #ffffff; --cf-title-bg: #000000; --cf-hi: #000000;
+  --cf-th: #000000; --cf-th-weight: 700;
+  --cf-accent: #000000; --cf-accent-weight: 700; --cf-accent-deco: underline;
+  --cf-key: #000000; --cf-key-weight: 700; --cf-key-deco: underline;
+  --cf-bar: #000000; --cf-bar-empty: #000000; --cf-spark: #000000; --cf-spin: #000000;
+  --cf-close: #000000; --cf-mark: #000000; --cf-default: #000000;
+  --cf-focus-bg: #000000; --cf-focus-fg: #ffffff;
+  --cf-shadow: #000000;
+  --cf-desk: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+}
+[data-cf-theme="back-to-1985"] [data-cf-tone="alert"], [data-cf-theme="back-to-1985"][data-cf-tone="alert"] {
+  --cf-title-weight: 700;
+}
+[data-cf-theme="back-to-1985"] [data-cf-tone="pop"], [data-cf-theme="back-to-1985"][data-cf-tone="pop"] {
+  --cf-title: #000000; --cf-title-bg: transparent; --cf-title-weight: 700;
+}
+
+/* BURN-IN — the "Phosphor" palette (burn-in/js/presets.js): lines #40ff59,
+   words #7dff8a, shade #0f5c18 on a black void; a red accent; the site's
+   chroma fringe (red to the left, cyan to the right) and glow. */
+[data-cf-theme="burn-in"] {
+  --cf-bg: #000000; --cf-fg: #7dff8a; --cf-edge: #40ff59;
+  --cf-title: #e6ffe9; --cf-hi: #e6ffe9; --cf-th: #e6ffe9;
+  --cf-accent: #ff2a1a; --cf-key: #ff2a1a; --cf-mark: #e6ffe9;
+  --cf-bar: #40ff59; --cf-bar-empty: #0f5c18; --cf-spark: #7dff8a; --cf-spin: #40ff59;
+  --cf-close: #ff2a1a; --cf-default: #e6ffe9;
+  --cf-focus-bg: #40ff59; --cf-focus-fg: #000000;
+  --cf-field-focus: #082110;
+  --cf-shadow: #082110; --cf-desk: #000000;
+  --cf-glow: 0 0 6px rgb(64 255 89 / .5), -1px 0 rgb(255 40 60 / .45), 1px 0 rgb(40 220 255 / .45);
+}
+[data-cf-theme="burn-in"] [data-cf-tone="alert"], [data-cf-theme="burn-in"][data-cf-tone="alert"] {
+  --cf-fg: #ff6a5c; --cf-edge: #ff2a1a; --cf-title: #ffd9d4; --cf-hi: #ffd9d4;
+  --cf-accent: #ffd9d4; --cf-key: #ffd9d4; --cf-close: #ffd9d4;
+  --cf-th: #ffd9d4; --cf-mark: #ffd9d4; --cf-default: #ffd9d4;
+  --cf-bar: #ff2a1a; --cf-bar-empty: #5c0f0a; --cf-spark: #ff6a5c; --cf-spin: #ff2a1a;
+  --cf-focus-bg: #ff2a1a; --cf-focus-fg: #000000;
+  --cf-glow: 0 0 6px rgb(255 42 26 / .55), -1px 0 rgb(255 40 60 / .45), 1px 0 rgb(40 220 255 / .45);
+}
+[data-cf-theme="burn-in"] [data-cf-tone="pop"], [data-cf-theme="burn-in"][data-cf-tone="pop"] {
+  --cf-bg: #082110; --cf-shadow: #000000;
+}
+
+/* COLD CASE — noir (cold-case-fm1/docs): paper #ece6d6 on ink #0b0b0c,
+   grey #8d887d lines, and blood as the one colour. The site's #d3121c is
+   3.6:1 on ink, too dark for small text, so text uses #ea2e36 (4.6:1);
+   alerts use the darker #a90e16 as a ground. */
+[data-cf-theme="cold-case"] {
+  --cf-bg: #0b0b0c; --cf-fg: #ece6d6; --cf-edge: #8d887d;
+  --cf-title: #ece6d6; --cf-hi: #ffffff; --cf-th: #ece6d6; --cf-th-weight: 700;
+  --cf-accent: #ea2e36; --cf-key: #ea2e36; --cf-mark: #ece6d6;
+  --cf-bar: #ece6d6; --cf-bar-empty: #3b3832; --cf-spark: #ece6d6; --cf-spin: #ea2e36;
+  --cf-close: #ea2e36; --cf-default: #ffffff;
+  --cf-focus-bg: #ece6d6; --cf-focus-fg: #0b0b0c;
+  --cf-field-focus: #1d1d1d;
+  --cf-shadow: rgb(0 0 0 / .7); --cf-desk: #151515;
+}
+[data-cf-theme="cold-case"] [data-cf-tone="alert"], [data-cf-theme="cold-case"][data-cf-tone="alert"] {
+  --cf-bg: #a90e16; --cf-fg: #ece6d6; --cf-edge: #ece6d6; --cf-title: #ffffff; --cf-hi: #ffffff;
+  --cf-accent: #ffffff; --cf-key: #ffffff; --cf-close: #ffffff; --cf-bar-empty: #6b0a10;
+  --cf-spin: #ffffff; --cf-default: #ffffff;
+  --cf-key-deco: underline; /* white key letters barely differ from paper text */
+  --cf-focus-bg: #ece6d6; --cf-focus-fg: #a90e16;
+}
+[data-cf-theme="cold-case"] [data-cf-tone="pop"], [data-cf-theme="cold-case"][data-cf-tone="pop"] {
+  --cf-bg: #ece6d6; --cf-fg: #0b0b0c; --cf-edge: #3b3832; --cf-title: #0b0b0c; --cf-hi: #0b0b0c;
+  --cf-th: #0b0b0c; --cf-accent: #a90e16; --cf-key: #a90e16; --cf-close: #a90e16; --cf-mark: #0b0b0c;
+  --cf-bar: #0b0b0c; --cf-bar-empty: #8d887d; --cf-spark: #0b0b0c; --cf-spin: #a90e16;
+  --cf-default: #0b0b0c;
+  --cf-focus-bg: #0b0b0c; --cf-focus-fg: #ece6d6; --cf-field-focus: #ddd6c4;
+}
