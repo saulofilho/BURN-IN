@@ -61,6 +61,10 @@ ink mode it found; it turns red when no ink is found. It is drawn in text cells 
 
 ![The BURN-IN interface: a black stage with the glowing MERIDIAN ident, and a dark control panel with sliders and segmented buttons](assets/readme/interface.jpg)
 
+## Install it
+
+BURN-IN is an app: install it from the browser menu ("Install", or "Add to Home Screen" on a phone) and it opens in its own window, also without internet. `sw.js` lists the files it keeps; it is generated, and needs a rebuild when a file is added, renamed or removed.
+
 ## Run it locally
 
 It is a static site. Any file server works:
@@ -196,5 +200,5 @@ await (await import('./tools/make-images.js')).run()
 ## Notes
 
 - Use your own marks or invented companies. The tool works on any image, so respect other people's trademarks when you publish.
-- Typefaces load from Google Fonts: Archivo, Archivo Black, Michroma, Krona One, Russo One, Righteous, Bowlby One and Space Mono.
+- Typefaces are in `assets/fonts/`, with their OFL licences: Archivo, Archivo Black, Michroma, Krona One, Russo One, Righteous, Bowlby One and Space Mono.
 - The look started as a study of AI-made "cyberpunk corpo" brand idents that circulated in December 2026.
